@@ -1,0 +1,123 @@
+
+
+enable
+configure terminal
+hostname CAIRO-ACCESS-WS2
+
+enable password cisco
+username cisco password cisco
+ip domain-name cisco.net
+no ip domain-lookup
+service password-encryption
+
+banner motd #NO UNAUTHORISED ACCESS - THIS IS PUNISHABLE BY LAW!#
+line console 0
+password cisco
+login
+exit
+
+end
+copy running-config startup-config
+---------------------------------------------------------------------------
+
+enable
+configure terminal
+
+vlan 10
+ name MANAGEMENT
+exit
+vlan 20
+ name HR
+exit
+vlan 30
+ name BRAND
+exit
+vlan 40
+ name ADMIN
+exit
+vlan 50
+ name IT_SUPPORT
+exit
+vlan 60
+ name SOFTWARE
+exit
+vlan 70
+ name CLOUD
+exit
+vlan 80
+ name VOICE
+exit
+vlan 90
+ name WLAN
+exit
+vlan 100
+ name GUEST
+exit
+vlan 110
+ name INTERNAL_SERVERS
+exit
+
+end
+copy running-config startup-config
+
+----------------------------------------------------- 
+
+enable
+configure terminal
+
+! ADMIN Department
+interface range fastEthernet 0/3 - 5
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+exit
+
+! ADMIN Access Point
+interface fastEthernet 0/6
+switchport mode access
+switchport access vlan 10
+exit
+
+! IT SUPPORT Department
+interface range fastEthernet 0/13 - 15
+switchport mode access
+switchport access vlan 50
+spanning-tree portfast
+exit
+
+! IT SUPPORT Access Point
+interface fastEthernet 0/16
+switchport mode access
+switchport access vlan 10
+exit
+
+end
+copy running-config startup-config
+
+enable
+configure terminal
+
+interface range fastEthernet 0/3 - 5
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+exit
+
+interface fastEthernet 0/6
+switchport mode access
+switchport access vlan 10
+exit
+
+interface range fastEthernet 0/13 - 15
+switchport mode access
+switchport access vlan 50
+spanning-tree portfast
+exit
+
+interface fastEthernet 0/16
+switchport mode access
+switchport access vlan 10
+exit
+
+end
+copy running-config startup-config
