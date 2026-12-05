@@ -1,0 +1,22 @@
+DMZ-SW>EN
+Password: 
+DMZ-SW#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+DMZ-SW(config)#username cisco password cisco
+DMZ-SW(config)#ip domain-name cisco.net
+DMZ-SW(config)#line consol 0
+DMZ-SW(config-line)#password cisco
+DMZ-SW(config-line)#login
+DMZ-SW(config-line)#exit
+DMZ-SW(config)#exit
+
+DMZ-SW#
+DMZ-SW#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+DMZ-SW(config)#no ip domain-lookup
+DMZ-SW(config)#
+DMZ-SW(config)#service password-encryption
+DMZ-SW(config)#do wr
+Building configuration...
+[OK]
+DMZ-SW(config)#
