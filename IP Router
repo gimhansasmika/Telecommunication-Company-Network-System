@@ -1,0 +1,22 @@
+
+en 
+conf t 
+hostname VoIP-Router
+enable password cisco 
+banner motd *NO UNAUTHORISED ACCESS- THIS PUNISHABLE BY LAW!!!!!!* username cisco password cisco 
+ip domain-name cisco.net 
+line console 0 
+password cisco 
+login 
+exit 
+no ip domain-lookup 
+service password-encryption
+
+enable
+configure terminal
+interface fastEthernet0/0
+ip address 192.168.80.2 255.255.255.0
+no shutdown
+exit
+end
+copy running-config startup-config
