@@ -1,0 +1,113 @@
+en 
+conf t 
+hostname Cisco-CORE-SW
+enable password cisco 
+banner motd *NO UNAUTHORISED ACCESS- THIS PUNISHABLE BY LAW!!!!!!* username cisco password cisco 
+ip domain-name cisco.net 
+line console 0 
+password cisco 
+login 
+exit 
+no ip domain-lookup 
+service password-encryption
+enable
+configure terminal
+vlan 10
+ name MANAGEMENT
+exit
+vlan 20
+ name HR
+exit
+vlan 30
+ name BRAND
+exit
+vlan 40
+ name ADMIN
+exit
+vlan 50
+ name IT_SUPPORT
+exit
+vlan 60
+ name SOFTWARE
+exit
+vlan 70
+ name CLOUD
+exit
+vlan 80
+ name VOICE
+exit
+vlan 90
+ name WLAN
+exit
+vlan 100
+ name GUEST
+exit
+vlan 110
+ name INTERNAL_SERVERS
+exit
+end
+copy running-config startup-config
+enable
+configure terminal
+ip dhcp excluded-address 192.168.10.1 192.168.10.49
+ip dhcp excluded-address 192.168.20.1 192.168.20.49
+ip dhcp excluded-address 192.168.30.1 192.168.30.49
+ip dhcp excluded-address 192.168.40.1 192.168.40.49
+ip dhcp excluded-address 192.168.50.1 192.168.50.49
+ip dhcp excluded-address 192.168.60.1 192.168.60.49
+ip dhcp excluded-address 192.168.70.1 192.168.70.49
+ip dhcp excluded-address 192.168.80.1 192.168.80.49
+ip dhcp excluded-address 192.168.90.1 192.168.90.49
+ip dhcp excluded-address 192.168.100.1 192.168.100.49
+
+ip dhcp pool MANAGEMENT
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+exit
+
+ip dhcp pool HR
+network 192.168.20.0 255.255.255.0
+default-router 192.168.20.1
+exit
+ip dhcp pool BRAND
+network 192.168.30.0 255.255.255.0
+default-router 192.168.30.1
+exit
+
+ip dhcp pool ADMIN
+network 192.168.40.0 255.255.255.0
+default-router 192.168.40.1
+exit
+
+ip dhcp pool IT_SUPPORT
+network 192.168.50.0 255.255.255.0
+default-router 192.168.50.1
+exit
+
+ip dhcp pool SOFTWARE
+network 192.168.60.0 255.255.255.0
+default-router 192.168.60.1
+exit
+
+ip dhcp pool CLOUD
+network 192.168.70.0 255.255.255.0
+default-router 192.168.70.1
+exit
+
+ip dhcp pool VOICE
+network 192.168.80.0 255.255.255.0
+default-router 192.168.80.1
+exit
+
+ip dhcp pool WLAN
+network 192.168.90.0 255.255.255.0
+default-router 192.168.90.1
+exit
+
+ip dhcp pool GUEST
+network 192.168.100.0 255.255.255.0
+default-router 192.168.100.1
+exit
+
+end
+copy running-config startup-config
