@@ -1,0 +1,10 @@
+Fire wall
+
+ciscoasa>en
+Password: 
+ciscoasa#conf t
+ciscoasa(config)#hostname PEREMETER-FIREWALL
+PEREMETER-FIREWALL(config)#enable password cisco
+PEREMETER-FIREWALL(config)#username cisco password cisco
+PEREMETER-FIREWALL(config)#domain-name cisco.net
+PEREMETER-FIREWALL(config)#wr mem
