@@ -1,0 +1,102 @@
+en 
+conf t 
+hostname CAIRO-ACCESS-WS1
+enable password cisco 
+banner motd *NO UNAUTHORISED ACCESS- THIS PUNISHABLE BY LAW!!!!!!* username cisco password cisco 
+ip domain-name cisco.net 
+line console 0 
+password cisco 
+login 
+exit 
+no ip domain-lookup 
+service password-encryption
+
+------------------------------------------------------
+enable
+configure terminal
+
+vlan 10
+ name MANAGEMENT
+exit
+vlan 20
+ name HR
+exit
+vlan 30
+ name BRAND
+exit
+vlan 40
+ name ADMIN
+exit
+vlan 50
+ name IT_SUPPORT
+exit
+vlan 60
+ name SOFTWARE
+exit
+vlan 70
+ name CLOUD
+exit
+vlan 80
+ name VOICE
+exit
+vlan 90
+ name WLAN
+exit
+vlan 100
+ name GUEST
+exit
+vlan 110
+ name INTERNAL_SERVERS
+exit
+
+end
+copy running-config startup-config
+
+enable
+configure terminal
+
+! HR Department
+interface range fastEthernet 0/3 - 5
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
+exit
+
+! HR Access Point
+interface fastEthernet 0/6
+switchport mode access
+switchport access vlan 10
+exit
+
+! BRAND Department
+interface range fastEthernet 0/13 - 15
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+exit
+
+! BRAND Access Point
+interface fastEthernet 0/16
+switchport mode access
+switchport access vlan 10
+exit
+
+end
+copy running-config startup-config
+
+enable
+configure terminal
+
+interface fastEthernet 0/7
+switchport mode access
+switchport access vlan 80
+spanning-tree portfast
+exit
+interface fastEthernet 0/17
+switchport mode access
+switchport access vlan 80
+spanning-tree portfast
+exit
+
+end
+copy running-config startup-config
